@@ -3,114 +3,128 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Börö Börö - Évènement</title>
+<title>BÖRÖ BÖRÖ - Pour Nos Doyens</title>
 <style>
-body{font-family:Arial,sans-serif;margin:0;background:#fff8f0;color:#333}
-header{background:#ff6b00;color:white;text-align:center;padding:25px 15px}
-header h1{margin:0;font-size:32px}
-header p{margin:5px 0}
-.box{max-width:500px;margin:15px auto;padding:0 15px}
-.card{background:white;border-radius:15px;padding:18px;margin-bottom:15px;box-shadow:0 2px 10px rgba(0,0,0,0.1)}
-h2{color:#ff6b00;margin-top:0}
-input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px;font-size:16px;box-sizing:border-box}
-button{width:100%;padding:14px;border:none;border-radius:10px;font-size:17px;font-weight:bold;cursor:pointer;margin-top:8px}
-.btn-orange{background:#ff6b00;color:white}
-.btn-green{background:#25D366;color:white}
-.btn-dark{background:#333;color:white}
-.hidden{display:none}
-.paybox{background:#fff3e0;border:2px dashed #ff6b00;padding:15px;border-radius:12px;text-align:center}
-.big-num{font-size:26px;font-weight:bold;color:#ff6b00;letter-spacing:1px}
+body{font-family:Arial,sans-serif;background:#FFF8E1;margin:0;padding:15px;color:#333}
+.box{max-width:500px;margin:auto;background:white;border-radius:15px;padding:20px;box-shadow:0 0 10px #ccc}
+h1{text-align:center;color:#E65100;font-size:26px;margin-bottom:5px}
+.sous-titre{text-align:center;color:#666;font-size:14px}
+.histoire{background:#FFF3E0;border-left:4px solid #FF9800;padding:12px;border-radius:8px;font-size:15px;line-height:1.6}
+label{font-weight:bold;display:block;margin-top:15px}
+input{width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;font-size:16px;margin-top:5px;box-sizing:border-box}
+button{width:100%;padding:14px;background:#FF6D00;color:white;border:none;border-radius:10px;font-size:18px;font-weight:bold;margin-top:20px;cursor:pointer}
+button:active{background:#E65100}
+.paiement{display:none;background:#E8F5E9;border:1px solid #4CAF50;padding:15px;border-radius:10px;margin-top:20px}
+.recu{display:none;background:#E3F2FD;border:1px solid #2196F3;padding:15px;border-radius:10px;margin-top:20px;text-align:center}
+.numero{font-size:22px;font-weight:bold;color:#E65100;text-align:center}
+.montant-affiche{font-size:22px;font-weight:bold;color:green;text-align:center}
+.petit{text-align:center;font-size:13px;color:#777;margin-top:15px}
+.total-box{text-align:center;background:#F1F8E9;padding:10px;border-radius:10px;margin-top:15px}
 </style>
 </head>
 <body>
-
-<header>
-<h1>🎉 Börö Börö</h1>
-<p>Évènement communautaire - Conakry</p>
-<p>📍 Lieu : À confirmer</p>
-</header>
-
 <div class="box">
+<h1>🌍 BÖRÖ BÖRÖ</h1>
+<p class="sous-titre"><b>Pour Nos Doyens - Un Sacrifice, Un Bienfait</b></p>
 
-<div class="card">
-<h2>📅 Programme</h2>
-<p style="font-size:20px;font-weight:bold;text-align:center">🎓 Le groupe des intellectuels de</p>
-<p style="text-align:center">Börö Börö vous présente un moment spécial</p>
-</div>
-
-<div class="card" id="formCard">
-<h2>📝 1. Inscription</h2>
-<input id="nom" placeholder="Nom complet" type="text">
-<input id="numero" placeholder="Ton numéro Orange Money" type="tel">
-<input id="montant" placeholder="Montant participation (ex: 50000)" type="number">
-<button class="btn-orange" onclick="allerPaiement()">Continuer vers le paiement →</button>
-<p id="erreur" style="color:red"></p>
+<div class="histoire">
+<b>À l'époque, ce n'est pas l'État qui a construit notre école.</b><br><br>
+C'est nos doyens, nos parents, qui ont construit de leurs propres mains. C'est eux qui ont payé l'enseignant pour enseigner nos enfants.<br><br>
+Aujourd'hui, nous qui avons terminé nos études, nous qui avons fait le banc dans ce village, nous voulons dire <b>MERCI</b>.<br><br>
+Certains de nos doyens sont déjà décédés. Que Dieu ait pitié de leurs âmes. Pour ceux qui sont encore là, on veut les récompenser.<br><br>
+Ce que tu donnes ici, ce n'est pas un business. C'est un sacrifice, un bienfait. L'argent sera remis aux villageois pour qu'ils fassent la bénédiction pour nous, pour que le Tout-Puissant nous accompagne dans notre travail.<br><br>
+<b>Chacun donne ce qu'il peut. 10.000, 20.000, 50.000, ce que ton cœur te dit.</b>
 </div>
 
-<div class="card hidden" id="payCard">
-<h2>💳 2. Paiement Orange Money</h2>
-<p>Merci <b id="nomAffiche"></b> !</p>
-<div class="paybox">
-<p>Envoie <b id="montantAffiche"></b> GNF sur Orange Money :</p>
-<div class="big-num">610 59 30 30</div>
-<p style="font-size:14px">Nom du compte : Börö Börö</p>
-<p style="text-align:left;font-size:14px">
-<b>Comment payer :</b><br>
-1. Tape <b>#144#</b> sur ton téléphone<br>
-2. Choisis <b>Transfert / Envoi d'argent</b><br>
-3. Mets le numéro <b>610593030</b><br>
-4. Mets le montant <b id="montantAffiche2"></b><br>
-5. Mets <b>TON code secret</b> Orange Money pour confirmer<br>
-C'est TOI qui confirmes, personne ne peut retirer sans ton code.
-</p>
-</div>
-<button class="btn-orange" onclick="ouvrirOrange()">📱 Ouvrir Orange Money #144#</button>
-<button class="btn-green" onclick="jaiPaye()">✅ J'ai payé, valider mon inscription</button>
-<button class="btn-dark" onclick="retour()">← Modifier mes infos</button>
+<div class="total-box">
+<b>🤲 Déjà collecté pour nos doyens :</b><br>
+<span id="totalAffiche" style="font-size:20px;font-weight:bold;">0 GNF</span><br>
+<span id="nbDon" style="font-size:13px;color:#555;">0 donateur(s)</span>
 </div>
 
-<div class="card hidden" id="okCard">
-<h2>✅ Inscription envoyée !</h2>
-<p id="merciMsg"></p>
-<p>Envoie ce message sur WhatsApp pour que l'organisateur vérifie ton paiement :</p>
-<button class="btn-green" onclick="envoyerWhatsApp()">📲 Envoyer sur WhatsApp à l'organisateur</button>
+<label>Ton Nom Complet :</label>
+<input type="text" id="nom" placeholder="Ex: Bakary Sidibe">
+
+<label>Ton Numéro Orange Money :</label>
+<input type="tel" id="monNumero" placeholder="Ex: 622 00 00 00">
+
+<label>Montant que tu veux donner (GNF) :</label>
+<input type="number" id="montant" placeholder="Ex: 20000">
+
+<button onclick="continuer()">DONNER POUR NOS DOYENS ❤️</button>
+
+<div id="zonePaiement" class="paiement">
+<h3 style="text-align:center;">Vérifie avant de payer :</h3>
+<p>Nom : <b id="affNom"></b></p>
+<p>Tu vas donner :</p>
+<div class="montant-affiche" id="affMontant"></div>
+<p style="text-align:center;">Pour : <b>Les Doyens du village - Börö Börö</b></p>
+<p style="text-align:center;">Numéro qui reçoit :</p>
+<div class="numero">622 01 57 64</div>
+<p style="text-align:center;font-size:13px;">Nom du compte : Börö Börö</p>
+<hr>
+<p><b>Pour confirmer ton don :</b></p>
+<p>1. Tape <b>*144#</b> sur ton téléphone<br>
+2. Choisis Transfert / Envoi d'argent<br>
+3. Envoie à <b>622 01 57 64</b><br>
+4. Mets le montant : <b id="affMontant2"></b><br>
+5. Tape ton code secret Orange Money pour confirmer</p>
+<p style="color:#D32F2F;font-size:14px;"><b>Ne partage jamais ton code secret avec quelqu'un. C'est toi seul qui tapes ton code.</b></p>
+<button onclick="jaiPaye()" style="background:#2E7D32;">✅ J'AI DÉJÀ PAYÉ</button>
 </div>
+
+<div id="zoneRecu" class="recu">
+<h2>🤲 Merci <span id="recuNom"></span> !</h2>
+<p>Que Dieu te bénisse.</p>
+<p>Tu as donné <b id="recuMontant"></b> pour nos doyens.</p>
+<p>Ton sacrifice est accepté. Les doyens vont faire la bénédiction pour toi.</p>
+<p style="font-size:13px;">Garde ton SMS Orange Money comme preuve.</p>
+<button onclick="location.reload()">Faire un autre don</button>
+</div>
+
+<p class="petit">Börö Börö - Initiative des intellectuels du village.<br>Pour la transparence, la liste des dons et la remise aux doyens seront publiées dans le groupe.</p>
 
 </div>
 
 <script>
-let nomVal="", numVal="", montantVal="";
-function allerPaiement(){
-  nomVal=document.getElementById('nom').value.trim();
-  numVal=document.getElementById('numero').value.trim();
-  montantVal=document.getElementById('montant').value.trim();
-  if(!nomVal || !numVal || !montantVal){
-    document.getElementById('erreur').innerText="Chef, remplis Nom, Numéro et Montant.";
+let total = localStorage.getItem('boroboro_total') ? parseInt(localStorage.getItem('boroboro_total')) : 0;
+let nb = localStorage.getItem('boroboro_nb') ? parseInt(localStorage.getItem('boroboro_nb')) : 0;
+document.getElementById('totalAffiche').innerText = total.toLocaleString('fr-FR') + ' GNF';
+document.getElementById('nbDon').innerText = nb + ' donateur(s)';
+
+function continuer(){
+  let nom = document.getElementById('nom').value.trim();
+  let montant = document.getElementById('montant').value.trim();
+  let monNum = document.getElementById('monNumero').value.trim();
+  if(nom === '' || montant === '' || monNum === ''){
+    alert('Chef, remplis ton nom, ton numéro et le montant avant de continuer.');
     return;
   }
-  document.getElementById('nomAffiche').innerText=nomVal;
-  document.getElementById('montantAffiche').innerText=montantVal;
-  document.getElementById('montantAffiche2').innerText=montantVal;
-  document.getElementById('formCard').classList.add('hidden');
-  document.getElementById('payCard').classList.remove('hidden');
-  window.scrollTo(0,0);
+  if(parseInt(montant) < 1000){
+    alert('Mets au moins 1000 GNF, Chef.');
+    return;
+  }
+  document.getElementById('affNom').innerText = nom;
+  document.getElementById('affMontant').innerText = parseInt(montant).toLocaleString('fr-FR') + ' GNF';
+  document.getElementById('affMontant2').innerText = parseInt(montant).toLocaleString('fr-FR') + ' GNF';
+  document.getElementById('zonePaiement').style.display = 'block';
+  document.getElementById('zonePaiement').scrollIntoView({behavior:'smooth'});
 }
-function retour(){
-  document.getElementById('payCard').classList.add('hidden');
-  document.getElementById('formCard').classList.remove('hidden');
-}
-function ouvrirOrange(){
-  window.location.href="tel:%23144%23";
-}
+
 function jaiPaye(){
-  document.getElementById('payCard').classList.add('hidden');
-  document.getElementById('okCard').classList.remove('hidden');
-  document.getElementById('merciMsg').innerText="Merci "+nomVal+" ! Ton inscription est en attente de vérification du paiement de "+montantVal+" GNF sur le 610593030.";
-  window.scrollTo(0,0);
-}
-function envoyerWhatsApp(){
-  let msg="Bonjour Börö Börö, je viens de m'inscrire. Nom: "+nomVal+" - Numero: "+numVal+" - Montant payé: "+montantVal+" GNF sur Orange Money 610593030. Merci de vérifier.";
-  window.open("https://wa.me/224610593030?text="+encodeURIComponent(msg),"_blank");
+  let nom = document.getElementById('nom').value.trim();
+  let montant = parseInt(document.getElementById('montant').value);
+  total += montant;
+  nb += 1;
+  localStorage.setItem('boroboro_total', total);
+  localStorage.setItem('boroboro_nb', nb);
+  document.getElementById('recuNom').innerText = nom;
+  document.getElementById('recuMontant').innerText = montant.toLocaleString('fr-FR') + ' GNF';
+  document.getElementById('zonePaiement').style.display = 'none';
+  document.getElementById('zoneRecu').style.display = 'block';
+  document.getElementById('zoneRecu').scrollIntoView({behavior:'smooth'});
+  document.getElementById('totalAffiche').innerText = total.toLocaleString('fr-FR') + ' GNF';
+  document.getElementById('nbDon').innerText = nb + ' donateur(s)';
 }
 </script>
 </body>
