@@ -10,6 +10,7 @@ body{font-family:Arial,sans-serif;background:#FFF8E1;margin:0;padding:15px;color
 h1{text-align:center;color:#E65100;font-size:26px;margin-bottom:5px}
 .sous-titre{text-align:center;color:#666;font-size:14px}
 .histoire{background:#FFF3E0;border-left:4px solid #FF9800;padding:12px;border-radius:8px;font-size:15px;line-height:1.6}
+.alerte{background:#FFEBEE;border:1px solid #E53935;padding:12px;border-radius:8px;font-size:14px;line-height:1.5;margin-top:15px}
 label{font-weight:bold;display:block;margin-top:15px}
 input{width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;font-size:16px;margin-top:5px;box-sizing:border-box}
 button{width:100%;padding:14px;background:#FF6D00;color:white;border:none;border-radius:10px;font-size:18px;font-weight:bold;margin-top:20px;cursor:pointer}
@@ -20,6 +21,8 @@ button:active{background:#E65100}
 .montant-affiche{font-size:22px;font-weight:bold;color:green;text-align:center}
 .petit{text-align:center;font-size:13px;color:#777;margin-top:15px}
 .total-box{text-align:center;background:#F1F8E9;padding:10px;border-radius:10px;margin-top:15px}
+.btn-whatsapp{background:#25D366 !important}
+.btn-copie{background:#607D8B !important}
 </style>
 </head>
 <body>
@@ -34,6 +37,14 @@ Aujourd'hui, nous qui avons terminé nos études, nous qui avons fait le banc da
 Certains de nos doyens sont déjà décédés. Que Dieu ait pitié de leurs âmes. Pour ceux qui sont encore là, on veut les récompenser.<br><br>
 Ce que tu donnes ici, ce n'est pas un business. C'est un sacrifice, un bienfait. L'argent sera remis aux villageois pour qu'ils fassent la bénédiction pour nous, pour que le Tout-Puissant nous accompagne dans notre travail.<br><br>
 <b>Chacun donne ce qu'il peut. 10.000, 20.000, 50.000, ce que ton cœur te dit.</b>
+</div>
+
+<div class="alerte">
+<b>⚠️ ATTENTION - POUR ÉVITER LES MENSONGES :</b><br><br>
+Seuls les dons vérifiés seront publiés sur la liste.<br>
+Si tu dis que tu as payé sans avoir payé, ton nom ne sera <b>PAS</b> sur la liste.<br><br>
+<b>La preuve, c'est le SMS de Orange Money.</b> Si le Chef ne reçoit pas le SMS de Orange, c'est que tu n'as pas payé.<br><br>
+Après ton paiement, tu dois envoyer sur WhatsApp la capture d'écran du SMS Orange qui prouve ton envoi.
 </div>
 
 <div class="total-box">
@@ -77,12 +88,17 @@ Ce que tu donnes ici, ce n'est pas un business. C'est un sacrifice, un bienfait.
 <h2>🤲 Merci <span id="recuNom"></span> !</h2>
 <p>Que Dieu te bénisse.</p>
 <p>Tu as donné <b id="recuMontant"></b> pour nos doyens.</p>
-<p>Ton sacrifice est accepté. Les doyens vont faire la bénédiction pour toi.</p>
-<p style="font-size:13px;">Garde ton SMS Orange Money comme preuve.</p>
+<p><b>DERNIÈRE ÉTAPE OBLIGATOIRE :</b></p>
+<p>Pour que ton nom soit sur la liste officielle, tu dois envoyer la preuve.</p>
+<p>1. Fais une capture d'écran du SMS Orange qui dit que tu as envoyé l'argent à <b>622 01 57 64</b><br>
+2. Clique sur le bouton vert en bas, ça va ouvrir WhatsApp<br>
+3. Envoie le message + ta capture d'écran au Chef</p>
+<p style="color:#D32F2F;font-weight:bold;">Sans cette preuve, ton nom ne sera pas sur la liste. Le Chef vérifie avec son propre SMS Orange.</p>
+<button class="btn-whatsapp" onclick="envoyerWhatsApp()">📱 ENVOYER LA PREUVE SUR WHATSAPP</button>
 <button onclick="location.reload()">Faire un autre don</button>
 </div>
 
-<p class="petit">Börö Börö - Initiative des intellectuels du village.<br>Pour la transparence, la liste des dons et la remise aux doyens seront publiées dans le groupe.</p>
+<p class="petit">Börö Börö - Initiative des intellectuels du village.<br>Seuls les dons vérifiés par SMS Orange seront publiés.<br>La remise aux doyens sera filmée et publiée dans le groupe.</p>
 
 </div>
 
@@ -125,6 +141,15 @@ function jaiPaye(){
   document.getElementById('zoneRecu').scrollIntoView({behavior:'smooth'});
   document.getElementById('totalAffiche').innerText = total.toLocaleString('fr-FR') + ' GNF';
   document.getElementById('nbDon').innerText = nb + ' donateur(s)';
+}
+
+function envoyerWhatsApp(){
+  let nom = document.getElementById('nom').value.trim();
+  let montant = document.getElementById('montant').value.trim();
+  let monNum = document.getElementById('monNumero').value.trim();
+  let message = "Bonjour Chef, c'est " + nom + ". Je viens de donner " + parseInt(montant).toLocaleString('fr-FR') + " GNF pour nos doyens Börö Börö. Mon numéro Orange Money est " + monNum + ". Je t'envoie la capture d'écran du SMS Orange comme preuve. Merci de vérifier.";
+  let url = "https://wa.me/224622015764?text=" + encodeURIComponent(message);
+  window.open(url, '_blank');
 }
 </script>
 </body>
