@@ -3,154 +3,178 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BÖRÖ BÖRÖ - Pour Nos Doyens</title>
+<title>Börö Börö - Pour Nos Doyens</title>
 <style>
-body{font-family:Arial,sans-serif;background:#FFF8E1;margin:0;padding:15px;color:#333}
-.box{max-width:500px;margin:auto;background:white;border-radius:15px;padding:20px;box-shadow:0 0 10px #ccc}
-h1{text-align:center;color:#E65100;font-size:26px;margin-bottom:5px}
-.sous-titre{text-align:center;color:#666;font-size:14px}
-.histoire{background:#FFF3E0;border-left:4px solid #FF9800;padding:12px;border-radius:8px;font-size:15px;line-height:1.6}
-.alerte{background:#FFEBEE;border:1px solid #E53935;padding:12px;border-radius:8px;font-size:14px;line-height:1.5;margin-top:15px}
-label{font-weight:bold;display:block;margin-top:15px}
-input{width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;font-size:16px;margin-top:5px;box-sizing:border-box}
-button{width:100%;padding:14px;background:#FF6D00;color:white;border:none;border-radius:10px;font-size:18px;font-weight:bold;margin-top:20px;cursor:pointer}
-button:active{background:#E65100}
-.paiement{display:none;background:#E8F5E9;border:1px solid #4CAF50;padding:15px;border-radius:10px;margin-top:20px}
-.recu{display:none;background:#E3F2FD;border:1px solid #2196F3;padding:15px;border-radius:10px;margin-top:20px;text-align:center}
-.numero{font-size:22px;font-weight:bold;color:#E65100;text-align:center}
-.montant-affiche{font-size:22px;font-weight:bold;color:green;text-align:center}
-.petit{text-align:center;font-size:13px;color:#777;margin-top:15px}
-.total-box{text-align:center;background:#F1F8E9;padding:10px;border-radius:10px;margin-top:15px}
-.btn-whatsapp{background:#25D366 !important}
-.btn-copie{background:#607D8B !important}
+* { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+body { background:#FFF8E1; color:#333; }
+.header { background: linear-gradient(135deg,#FF6B00,#FF9A00); color:white; text-align:center; padding:25px 15px; }
+.header h1 { font-size:32px; }
+.header p { margin-top:8px; font-size:16px; }
+.container { max-width:600px; margin:0 auto; padding:15px; }
+.card { background:white; border-radius:15px; padding:20px; margin-bottom:15px; box-shadow:0 2px 10px rgba(0,0,0,0.1); text-align:center; }
+.big-total { font-size:38px; font-weight:bold; color:#FF6B00; }
+.progress-bar { background:#eee; height:20px; border-radius:10px; overflow:hidden; margin:15px 0; }
+.progress-fill { background:#00A651; height:100%; width:0%; transition:0.5s; }
+input, select { width:100%; padding:14px; margin:8px 0; border:2px solid #ddd; border-radius:10px; font-size:16px; }
+.btn-orange { background:#FF6B00; color:white; border:none; padding:16px; width:100%; border-radius:10px; font-size:18px; font-weight:bold; cursor:pointer; }
+.btn-green { background:#00A651; color:white; border:none; padding:16px; width:100%; border-radius:10px; font-size:18px; font-weight:bold; cursor:pointer; margin-top:10px; }
+.btn-whatsapp { background:#25D366; color:white; border:none; padding:14px; width:100%; border-radius:10px; font-size:16px; font-weight:bold; cursor:pointer; margin-top:10px; display:block; text-decoration:none; text-align:center; }
+.donateur { background:#FFF3E0; padding:12px; border-radius:10px; margin:8px 0; display:flex; justify-content:space-between; text-align:left; }
+.numero-box { background:#FFF3E0; border:2px dashed #FF6B00; padding:15px; border-radius:12px; margin:10px 0; }
+.footer { text-align:center; padding:20px; font-size:13px; color:#888; }
 </style>
 </head>
 <body>
-<div class="box">
-<h1>🌍 BÖRÖ BÖRÖ</h1>
-<p class="sous-titre"><b>Pour Nos Doyens - Un Sacrifice, Un Bienfait</b></p>
 
-<div class="histoire">
-<b>À l'époque, ce n'est pas l'État qui a construit notre école.</b><br><br>
-C'est nos doyens, nos parents, qui ont construit de leurs propres mains. C'est eux qui ont payé l'enseignant pour enseigner nos enfants.<br><br>
-Aujourd'hui, nous qui avons terminé nos études, nous qui avons fait le banc dans ce village, nous voulons dire <b>MERCI</b>.<br><br>
-Certains de nos doyens sont déjà décédés. Que Dieu ait pitié de leurs âmes. Pour ceux qui sont encore là, on veut les récompenser.<br><br>
-Ce que tu donnes ici, ce n'est pas un business. C'est un sacrifice, un bienfait. L'argent sera remis aux villageois pour qu'ils fassent la bénédiction pour nous, pour que le Tout-Puissant nous accompagne dans notre travail.<br><br>
-<b>Chacun donne ce qu'il peut. 10.000, 20.000, 50.000, ce que ton cœur te dit.</b>
+<div class="header">
+  <h1>🤲 Börö Börö</h1>
+  <p>Pour Nos Doyens - Siguiri, Guinée</p>
+  <p>Objectif : 5.000.000 GNF</p>
 </div>
 
-<div class="alerte">
-<b>⚠️ ATTENTION - POUR ÉVITER LES MENSONGES :</b><br><br>
-Seuls les dons vérifiés seront publiés sur la liste.<br>
-Si tu dis que tu as payé sans avoir payé, ton nom ne sera <b>PAS</b> sur la liste.<br><br>
-<b>La preuve, c'est le SMS de Orange Money.</b> Si le Chef ne reçoit pas le SMS de Orange, c'est que tu n'as pas payé.<br><br>
-Après ton paiement, tu dois envoyer sur WhatsApp la capture d'écran du SMS Orange qui prouve ton envoi.
-</div>
+<div class="container">
 
-<div class="total-box">
-<b>🤲 Déjà collecté pour nos doyens :</b><br>
-<span id="totalAffiche" style="font-size:20px;font-weight:bold;">0 GNF</span><br>
-<span id="nbDon" style="font-size:13px;color:#555;">0 donateur(s)</span>
-</div>
+  <!-- TOTAL EN DIRECT -->
+  <div class="card">
+    <p>Déjà collecté pour nos Doyens</p>
+    <div class="big-total" id="totalAffiche">Chargement...</div>
+    <div class="progress-bar"><div class="progress-fill" id="barre"></div></div>
+    <p><b><span id="nbDonateurs">0</span> donateur(s)</b> ont déjà mobilisé</p>
+    <p style="font-size:12px;color:#888;" id="derniereMaj">Mise à jour automatique depuis le Grand Cahier</p>
+    <button onclick="chargerTotal()" style="margin-top:10px;padding:8px 15px;border-radius:20px;border:1px solid #FF6B00;background:white;color:#FF6B00;font-weight:bold;">🔄 Actualiser</button>
+  </div>
 
-<label>Ton Nom Complet :</label>
-<input type="text" id="nom" placeholder="Ex: Bakary Sidibe">
+  <!-- FORMULAIRE -->
+  <div class="card" style="text-align:left;">
+    <h2 style="text-align:center;">📝 Je veux donner</h2>
+    <p style="text-align:center;font-size:14px;">Remplis, paie, puis confirme</p>
 
-<label>Ton Numéro Orange Money :</label>
-<input type="tel" id="monNumero" placeholder="Ex: 622 00 00 00">
+    <label>Nom complet *</label>
+    <input type="text" id="nom" placeholder="Ex: Bakary Sidibe">
 
-<label>Montant que tu veux donner (GNF) :</label>
-<input type="number" id="montant" placeholder="Ex: 20000">
+    <label>Numéro de téléphone *</label>
+    <input type="tel" id="numero" placeholder="Ex: 622 00 00 00">
 
-<button onclick="continuer()">DONNER POUR NOS DOYENS ❤️</button>
+    <label>Montant (GNF) *</label>
+    <input type="number" id="montant" placeholder="Ex: 20000">
 
-<div id="zonePaiement" class="paiement">
-<h3 style="text-align:center;">Vérifie avant de payer :</h3>
-<p>Nom : <b id="affNom"></b></p>
-<p>Tu vas donner :</p>
-<div class="montant-affiche" id="affMontant"></div>
-<p style="text-align:center;">Pour : <b>Les Doyens du village - Börö Börö</b></p>
-<p style="text-align:center;">Numéro qui reçoit :</p>
-<div class="numero">622 01 57 64</div>
-<p style="text-align:center;font-size:13px;">Nom du compte : Börö Börö</p>
-<hr>
-<p><b>Pour confirmer ton don :</b></p>
-<p>1. Tape <b>*144#</b> sur ton téléphone<br>
-2. Choisis Transfert / Envoi d'argent<br>
-3. Envoie à <b>622 01 57 64</b><br>
-4. Mets le montant : <b id="affMontant2"></b><br>
-5. Tape ton code secret Orange Money pour confirmer</p>
-<p style="color:#D32F2F;font-size:14px;"><b>Ne partage jamais ton code secret avec quelqu'un. C'est toi seul qui tapes ton code.</b></p>
-<button onclick="jaiPaye()" style="background:#2E7D32;">✅ J'AI DÉJÀ PAYÉ</button>
-</div>
+    <div class="numero-box">
+      <p><b>1. ENVOIE TON DON ICI :</b></p>
+      <p style="font-size:20px;font-weight:bold;margin:8px 0;">Orange Money : 622 00 00 00</p>
+      <p>Nom : BAKARY SIDIBE</p>
+      <p style="font-size:13px;">⚠️ Mets ton nom dans le motif Orange Money</p>
+    </div>
 
-<div id="zoneRecu" class="recu">
-<h2>🤲 Merci <span id="recuNom"></span> !</h2>
-<p>Que Dieu te bénisse.</p>
-<p>Tu as donné <b id="recuMontant"></b> pour nos doyens.</p>
-<p><b>DERNIÈRE ÉTAPE OBLIGATOIRE :</b></p>
-<p>Pour que ton nom soit sur la liste officielle, tu dois envoyer la preuve.</p>
-<p>1. Fais une capture d'écran du SMS Orange qui dit que tu as envoyé l'argent à <b>622 01 57 64</b><br>
-2. Clique sur le bouton vert en bas, ça va ouvrir WhatsApp<br>
-3. Envoie le message + ta capture d'écran au Chef</p>
-<p style="color:#D32F2F;font-weight:bold;">Sans cette preuve, ton nom ne sera pas sur la liste. Le Chef vérifie avec son propre SMS Orange.</p>
-<button class="btn-whatsapp" onclick="envoyerWhatsApp()">📱 ENVOYER LA PREUVE SUR WHATSAPP</button>
-<button onclick="location.reload()">Faire un autre don</button>
-</div>
+    <p><b>2. APRÈS AVOIR PAYÉ, CLIQUE ICI :</b></p>
+    <button class="btn-orange" onclick="envoyerDon()">✅ J'ai déjà payé, Enregistrer mon don</button>
+    <p id="message" style="text-align:center;margin-top:10px;font-weight:bold;"></p>
 
-<p class="petit">Börö Börö - Initiative des intellectuels du village.<br>Seuls les dons vérifiés par SMS Orange seront publiés.<br>La remise aux doyens sera filmée et publiée dans le groupe.</p>
+    <a id="btnWhatsapp" class="btn-whatsapp" href="#" target="_blank" style="display:none;">📱 Envoyer la preuve sur WhatsApp au Chef</a>
+  </div>
+
+  <!-- LISTE DES VOLONTAIRES -->
+  <div class="card" style="text-align:left;">
+    <h2 style="text-align:center;">🏆 Liste des Volontaires Vérifiés</h2>
+    <p style="text-align:center;font-size:13px;">Ceux qui ont mobilisé pour nos Doyens</p>
+    <div id="listeDonateurs"><p style="text-align:center;">Aucun donateur pour le moment.<br>Sois le premier, Chef !</p></div>
+  </div>
+
+  <div class="card">
+    <h3>Pourquoi Börö Börö ?</h3>
+    <p style="margin-top:10px;">A Siguiri, nos doyens ont besoin de nous. Chaque don, même 5.000 GNF, c'est un repas, un médicament, un sourire. Börö Börö, c'est la main dans la main.</p>
+  </div>
 
 </div>
+
+<div class="footer">Börö Börö © 2026 - Siguiri, Guinée - Fait avec ❤️ pour nos Doyens</div>
 
 <script>
-let total = localStorage.getItem('boroboro_total') ? parseInt(localStorage.getItem('boroboro_total')) : 0;
-let nb = localStorage.getItem('boroboro_nb') ? parseInt(localStorage.getItem('boroboro_nb')) : 0;
-document.getElementById('totalAffiche').innerText = total.toLocaleString('fr-FR') + ' GNF';
-document.getElementById('nbDon').innerText = nb + ' donateur(s)';
+// ⚠️⚠️⚠️ CHEF, METS TON LIEN ICI ⚠️⚠️⚠️
+const SHEET_URL = "COLLE_TON_LIEN_ICI";
+// Exemple : https://script.google.com/macros/s/AKfycb.../exec
+const NUMERO_CHEF_WHATSAPP = "224622000000"; // <-- Mets ton vrai numéro WhatsApp ici, sans espace, avec 224
 
-function continuer(){
-  let nom = document.getElementById('nom').value.trim();
-  let montant = document.getElementById('montant').value.trim();
-  let monNum = document.getElementById('monNumero').value.trim();
-  if(nom === '' || montant === '' || monNum === ''){
-    alert('Chef, remplis ton nom, ton numéro et le montant avant de continuer.');
+const OBJECTIF = 5000000;
+
+function formaterNombre(n){
+  return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+}
+
+async function chargerTotal(){
+  if(SHEET_URL.includes("COLLE_TON_LIEN")){
+    document.getElementById("totalAffiche").innerText = "0 GNF";
+    document.getElementById("nbDonateurs").innerText = "0";
+    return;
+  }
+  try{
+    let reponse = await fetch(SHEET_URL);
+    let data = await reponse.json();
+    document.getElementById("totalAffiche").innerText = formaterNombre(data.total) + " GNF";
+    document.getElementById("nbDonateurs").innerText = data.nombre;
+    let pourcentage = Math.min((data.total / OBJECTIF) * 100, 100);
+    document.getElementById("barre").style.width = pourcentage + "%";
+
+    let listeHtml = "";
+    if(data.liste && data.liste.length > 0){
+      // On montre les derniers en premier
+      let inverse = data.liste.slice().reverse();
+      inverse.forEach(function(d){
+        listeHtml += `<div class="donateur"><span>👤 <b>${d.nom}</b></span><span style="color:#FF6B00;font-weight:bold;">${formaterNombre(d.montant)} GNF ✅</span></div>`;
+      });
+    } else {
+      listeHtml = `<p style="text-align:center;">Aucun donateur pour le moment.<br>Sois le premier !</p>`;
+    }
+    document.getElementById("listeDonateurs").innerHTML = listeHtml;
+  }catch(e){
+    document.getElementById("totalAffiche").innerText = "Erreur de connexion";
+  }
+}
+
+async function envoyerDon(){
+  let nom = document.getElementById("nom").value.trim();
+  let numero = document.getElementById("numero").value.trim();
+  let montant = document.getElementById("montant").value.trim();
+
+  if(!nom || !numero || !montant){
+    alert("Chef, remplis ton nom, ton numéro et ton montant d'abord !");
     return;
   }
   if(parseInt(montant) < 1000){
-    alert('Mets au moins 1000 GNF, Chef.');
+    alert("Le minimum c'est 1.000 GNF, Chef.");
     return;
   }
-  document.getElementById('affNom').innerText = nom;
-  document.getElementById('affMontant').innerText = parseInt(montant).toLocaleString('fr-FR') + ' GNF';
-  document.getElementById('affMontant2').innerText = parseInt(montant).toLocaleString('fr-FR') + ' GNF';
-  document.getElementById('zonePaiement').style.display = 'block';
-  document.getElementById('zonePaiement').scrollIntoView({behavior:'smooth'});
+
+  document.getElementById("message").innerText = "Envoi en cours...";
+  document.getElementById("message").style.color = "orange";
+
+  try{
+    await fetch(SHEET_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ nom: nom, numero: numero, montant: montant })
+    });
+
+    document.getElementById("message").innerText = "✅ Merci " + nom + " ! Ton don de " + formaterNombre(montant) + " GNF est enregistré ! Envoie la preuve WhatsApp maintenant.";
+    document.getElementById("message").style.color = "green";
+
+    // Bouton WhatsApp
+    let texte = "Bonjour Chef Börö Börö, moi c'est " + nom + ", numéro " + numero + ", je viens de donner " + montant + " GNF pour nos Doyens. Voici ma preuve Orange Money.";
+    document.getElementById("btnWhatsapp").href = "https://wa.me/" + NUMERO_CHEF_WHATSAPP + "?text=" + encodeURIComponent(texte);
+    document.getElementById("btnWhatsapp").style.display = "block";
+
+    // On recharge le total après 2 secondes
+    setTimeout(chargerTotal, 2000);
+
+  }catch(e){
+    document.getElementById("message").innerText = "Erreur, réessaie Chef.";
+  }
 }
 
-function jaiPaye(){
-  let nom = document.getElementById('nom').value.trim();
-  let montant = parseInt(document.getElementById('montant').value);
-  total += montant;
-  nb += 1;
-  localStorage.setItem('boroboro_total', total);
-  localStorage.setItem('boroboro_nb', nb);
-  document.getElementById('recuNom').innerText = nom;
-  document.getElementById('recuMontant').innerText = montant.toLocaleString('fr-FR') + ' GNF';
-  document.getElementById('zonePaiement').style.display = 'none';
-  document.getElementById('zoneRecu').style.display = 'block';
-  document.getElementById('zoneRecu').scrollIntoView({behavior:'smooth'});
-  document.getElementById('totalAffiche').innerText = total.toLocaleString('fr-FR') + ' GNF';
-  document.getElementById('nbDon').innerText = nb + ' donateur(s)';
-}
-
-function envoyerWhatsApp(){
-  let nom = document.getElementById('nom').value.trim();
-  let montant = document.getElementById('montant').value.trim();
-  let monNum = document.getElementById('monNumero').value.trim();
-  let message = "Bonjour Chef, c'est " + nom + ". Je viens de donner " + parseInt(montant).toLocaleString('fr-FR') + " GNF pour nos doyens Börö Börö. Mon numéro Orange Money est " + monNum + ". Je t'envoie la capture d'écran du SMS Orange comme preuve. Merci de vérifier.";
-  let url = "https://wa.me/224622015764?text=" + encodeURIComponent(message);
-  window.open(url, '_blank');
-}
+// Charger au démarrage
+chargerTotal();
+setInterval(chargerTotal, 15000);
 </script>
+
 </body>
 </html>
