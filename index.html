@@ -34,17 +34,15 @@ input, select { width:100%; padding:14px; margin:8px 0; border:2px solid #ddd; b
 
 <div class="container">
 
-  <!-- TOTAL EN DIRECT -->
   <div class="card">
     <p>Déjà collecté pour nos Doyens</p>
     <div class="big-total" id="totalAffiche">Chargement...</div>
     <div class="progress-bar"><div class="progress-fill" id="barre"></div></div>
     <p><b><span id="nbDonateurs">0</span> donateur(s)</b> ont déjà mobilisé</p>
-    <p style="font-size:12px;color:#888;" id="derniereMaj">Mise à jour automatique depuis le Grand Cahier</p>
+    <p style="font-size:12px;color:#888;">Mise à jour automatique depuis le Grand Cahier</p>
     <button onclick="chargerTotal()" style="margin-top:10px;padding:8px 15px;border-radius:20px;border:1px solid #FF6B00;background:white;color:#FF6B00;font-weight:bold;">🔄 Actualiser</button>
   </div>
 
-  <!-- FORMULAIRE -->
   <div class="card" style="text-align:left;">
     <h2 style="text-align:center;">📝 Je veux donner</h2>
     <p style="text-align:center;font-size:14px;">Remplis, paie, puis confirme</p>
@@ -60,7 +58,7 @@ input, select { width:100%; padding:14px; margin:8px 0; border:2px solid #ddd; b
 
     <div class="numero-box">
       <p><b>1. ENVOIE TON DON ICI :</b></p>
-      <p style="font-size:20px;font-weight:bold;margin:8px 0;">Orange Money : 622 00 00 00</p>
+      <p style="font-size:22px;font-weight:bold;margin:8px 0;">Orange Money : 622 01 57 64</p>
       <p>Nom : BAKARY SIDIBE</p>
       <p style="font-size:13px;">⚠️ Mets ton nom dans le motif Orange Money</p>
     </div>
@@ -72,7 +70,6 @@ input, select { width:100%; padding:14px; margin:8px 0; border:2px solid #ddd; b
     <a id="btnWhatsapp" class="btn-whatsapp" href="#" target="_blank" style="display:none;">📱 Envoyer la preuve sur WhatsApp au Chef</a>
   </div>
 
-  <!-- LISTE DES VOLONTAIRES -->
   <div class="card" style="text-align:left;">
     <h2 style="text-align:center;">🏆 Liste des Volontaires Vérifiés</h2>
     <p style="text-align:center;font-size:13px;">Ceux qui ont mobilisé pour nos Doyens</p>
@@ -89,10 +86,9 @@ input, select { width:100%; padding:14px; margin:8px 0; border:2px solid #ddd; b
 <div class="footer">Börö Börö © 2026 - Siguiri, Guinée - Fait avec ❤️ pour nos Doyens</div>
 
 <script>
-// ⚠️⚠️⚠️ CHEF, METS TON LIEN ICI ⚠️⚠️⚠️
+// ⚠️ CHEF, METS TON LIEN GOOGLE SHEET ICI ⚠️
 const SHEET_URL = "COLLE_TON_LIEN_ICI";
-// Exemple : https://script.google.com/macros/s/AKfycb.../exec
-const NUMERO_CHEF_WHATSAPP = "224622000000"; // <-- Mets ton vrai numéro WhatsApp ici, sans espace, avec 224
+const NUMERO_CHEF_WHATSAPP = "224622015764";
 
 const OBJECTIF = 5000000;
 
@@ -113,10 +109,8 @@ async function chargerTotal(){
     document.getElementById("nbDonateurs").innerText = data.nombre;
     let pourcentage = Math.min((data.total / OBJECTIF) * 100, 100);
     document.getElementById("barre").style.width = pourcentage + "%";
-
     let listeHtml = "";
     if(data.liste && data.liste.length > 0){
-      // On montre les derniers en premier
       let inverse = data.liste.slice().reverse();
       inverse.forEach(function(d){
         listeHtml += `<div class="donateur"><span>👤 <b>${d.nom}</b></span><span style="color:#FF6B00;font-weight:bold;">${formaterNombre(d.montant)} GNF ✅</span></div>`;
@@ -134,7 +128,6 @@ async function envoyerDon(){
   let nom = document.getElementById("nom").value.trim();
   let numero = document.getElementById("numero").value.trim();
   let montant = document.getElementById("montant").value.trim();
-
   if(!nom || !numero || !montant){
     alert("Chef, remplis ton nom, ton numéro et ton montant d'abord !");
     return;
@@ -143,10 +136,8 @@ async function envoyerDon(){
     alert("Le minimum c'est 1.000 GNF, Chef.");
     return;
   }
-
   document.getElementById("message").innerText = "Envoi en cours...";
   document.getElementById("message").style.color = "orange";
-
   try{
     await fetch(SHEET_URL, {
       method: "POST",
@@ -154,24 +145,17 @@ async function envoyerDon(){
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ nom: nom, numero: numero, montant: montant })
     });
-
     document.getElementById("message").innerText = "✅ Merci " + nom + " ! Ton don de " + formaterNombre(montant) + " GNF est enregistré ! Envoie la preuve WhatsApp maintenant.";
     document.getElementById("message").style.color = "green";
-
-    // Bouton WhatsApp
-    let texte = "Bonjour Chef Börö Börö, moi c'est " + nom + ", numéro " + numero + ", je viens de donner " + montant + " GNF pour nos Doyens. Voici ma preuve Orange Money.";
+    let texte = "Bonjour Chef Börö Börö, moi c'est " + nom + ", numéro " + numero + ", je viens de donner " + montant + " GNF pour nos Doyens sur le 622015764. Voici ma preuve Orange Money.";
     document.getElementById("btnWhatsapp").href = "https://wa.me/" + NUMERO_CHEF_WHATSAPP + "?text=" + encodeURIComponent(texte);
     document.getElementById("btnWhatsapp").style.display = "block";
-
-    // On recharge le total après 2 secondes
     setTimeout(chargerTotal, 2000);
-
   }catch(e){
     document.getElementById("message").innerText = "Erreur, réessaie Chef.";
   }
 }
 
-// Charger au démarrage
 chargerTotal();
 setInterval(chargerTotal, 15000);
 </script>
