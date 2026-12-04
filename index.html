@@ -3,162 +3,96 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Börö Börö - Pour Nos Doyens</title>
+<title>Pour Nos Doyens - Siguiri</title>
 <style>
-* { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
-body { background:#FFF8E1; color:#333; }
-.header { background: linear-gradient(135deg,#FF6B00,#FF9A00); color:white; text-align:center; padding:25px 15px; }
-.header h1 { font-size:32px; }
-.header p { margin-top:8px; font-size:16px; }
-.container { max-width:600px; margin:0 auto; padding:15px; }
-.card { background:white; border-radius:15px; padding:20px; margin-bottom:15px; box-shadow:0 2px 10px rgba(0,0,0,0.1); text-align:center; }
-.big-total { font-size:38px; font-weight:bold; color:#FF6B00; }
-.progress-bar { background:#eee; height:20px; border-radius:10px; overflow:hidden; margin:15px 0; }
-.progress-fill { background:#00A651; height:100%; width:0%; transition:0.5s; }
-input, select { width:100%; padding:14px; margin:8px 0; border:2px solid #ddd; border-radius:10px; font-size:16px; }
-.btn-orange { background:#FF6B00; color:white; border:none; padding:16px; width:100%; border-radius:10px; font-size:18px; font-weight:bold; cursor:pointer; }
-.btn-green { background:#00A651; color:white; border:none; padding:16px; width:100%; border-radius:10px; font-size:18px; font-weight:bold; cursor:pointer; margin-top:10px; }
-.btn-whatsapp { background:#25D366; color:white; border:none; padding:14px; width:100%; border-radius:10px; font-size:16px; font-weight:bold; cursor:pointer; margin-top:10px; display:block; text-decoration:none; text-align:center; }
-.donateur { background:#FFF3E0; padding:12px; border-radius:10px; margin:8px 0; display:flex; justify-content:space-between; text-align:left; }
-.numero-box { background:#FFF3E0; border:2px dashed #FF6B00; padding:15px; border-radius:12px; margin:10px 0; }
-.footer { text-align:center; padding:20px; font-size:13px; color:#888; }
+body{font-family:Arial,sans-serif;background:#f2f2f2;margin:0;padding:15px}
+.box{background:white;border-radius:15px;padding:20px;max-width:500px;margin:auto;box-shadow:0 2px 10px #ccc}
+h2{text-align:center;color:#222}
+.progress{background:#eee;height:20px;border-radius:10px;overflow:hidden}
+.bar{background:#e67e22;height:100%;width:0%;transition:0.5s}
+.center{text-align:center}
+input{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;font-size:16px;box-sizing:border-box}
+button{width:100%;padding:14px;border:none;border-radius:8px;font-size:17px;cursor:pointer;margin-top:8px}
+.btn-orange{background:#f39c12;color:white;font-weight:bold}
+.btn-green{background:#25D366;color:white;font-weight:bold}
+.btn-grey{background:#eee;color:#333}
+.don{background:#f9f9f9;border-left:4px solid #f39c12;padding:10px;margin:8px 0;border-radius:8px}
+#msg{display:none;background:#d4edda;color:#155724;padding:12px;border-radius:8px;margin-top:10px;text-align:center}
 </style>
 </head>
 <body>
+<div class="box">
+<h2>❤️ Pour Nos Doyens<br>Siguiri, Guinée</h2>
+<p class="center">Par amour et par respect, soutenons les aînés de Siguiri.</p>
 
-<div class="header">
-  <h1>🤲 Börö Börö</h1>
-  <p>Pour Nos Doyens - Siguiri, Guinée</p>
-  <p>Objectif : 5.000.000 GNF</p>
+<h3 class="center">Objectif : 5.000.000 GNF</h3>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<p class="center"><b>Déjà collecté : <span id="total">0</span> GNF</b><br>
+<span id="nb">0</span> donateur(s) ont déjà mobilisé</p>
+<button class="btn-grey" onclick="afficher()">🔄 Actualiser</button>
+
+<hr>
+<h3>🙏 Je soutiens Nos Doyens</h3>
+<input id="nom" placeholder="Nom complet - Ex: Bakary Sidibe">
+<input id="tel" placeholder="Téléphone - Ex: 622 01 57 64">
+<input id="montant" type="number" placeholder="Montant - Ex: 50000">
+<button class="btn-orange" onclick="ajouterDon()">J'ai déjà payé via Orange Money</button>
+
+<div id="msg"></div>
+<button class="btn-green" id="btnWa" style="display:none" onclick="envoyerWa()">📲 Envoie la preuve WhatsApp maintenant</button>
+
+<hr>
+<h3>🙌 La Liste des Volontaires</h3>
+<div id="liste"><p>Aucun donateur pour le moment.</p></div>
+
+<p class="center" style="font-size:13px;color:#888">1 GNF = 1 pas vers le bonheur de Nos Doyens.<br>Chaque don est un acte d'amour.</p>
 </div>
-
-<div class="container">
-
-  <div class="card">
-    <p>Déjà collecté pour nos Doyens</p>
-    <div class="big-total" id="totalAffiche">Chargement...</div>
-    <div class="progress-bar"><div class="progress-fill" id="barre"></div></div>
-    <p><b><span id="nbDonateurs">0</span> donateur(s)</b> ont déjà mobilisé</p>
-    <p style="font-size:12px;color:#888;">Mise à jour automatique depuis le Grand Cahier</p>
-    <button onclick="chargerTotal()" style="margin-top:10px;padding:8px 15px;border-radius:20px;border:1px solid #FF6B00;background:white;color:#FF6B00;font-weight:bold;">🔄 Actualiser</button>
-  </div>
-
-  <div class="card" style="text-align:left;">
-    <h2 style="text-align:center;">📝 Je veux donner</h2>
-    <p style="text-align:center;font-size:14px;">Remplis, paie, puis confirme</p>
-
-    <label>Nom complet *</label>
-    <input type="text" id="nom" placeholder="Ex: Bakary Sidibe">
-
-    <label>Numéro de téléphone *</label>
-    <input type="tel" id="numero" placeholder="Ex: 622 00 00 00">
-
-    <label>Montant (GNF) *</label>
-    <input type="number" id="montant" placeholder="Ex: 20000">
-
-    <div class="numero-box">
-      <p><b>1. ENVOIE TON DON ICI :</b></p>
-      <p style="font-size:22px;font-weight:bold;margin:8px 0;">Orange Money : 622 01 57 64</p>
-      <p>Nom : BAKARY SIDIBE</p>
-      <p style="font-size:13px;">⚠️ Mets ton nom dans le motif Orange Money</p>
-    </div>
-
-    <p><b>2. APRÈS AVOIR PAYÉ, CLIQUE ICI :</b></p>
-    <button class="btn-orange" onclick="envoyerDon()">✅ J'ai déjà payé, Enregistrer mon don</button>
-    <p id="message" style="text-align:center;margin-top:10px;font-weight:bold;"></p>
-
-    <a id="btnWhatsapp" class="btn-whatsapp" href="#" target="_blank" style="display:none;">📱 Envoyer la preuve sur WhatsApp au Chef</a>
-  </div>
-
-  <div class="card" style="text-align:left;">
-    <h2 style="text-align:center;">🏆 Liste des Volontaires Vérifiés</h2>
-    <p style="text-align:center;font-size:13px;">Ceux qui ont mobilisé pour nos Doyens</p>
-    <div id="listeDonateurs"><p style="text-align:center;">Aucun donateur pour le moment.<br>Sois le premier, Chef !</p></div>
-  </div>
-
-  <div class="card">
-    <h3>Pourquoi Börö Börö ?</h3>
-    <p style="margin-top:10px;">A Siguiri, nos doyens ont besoin de nous. Chaque don, même 5.000 GNF, c'est un repas, un médicament, un sourire. Börö Börö, c'est la main dans la main.</p>
-  </div>
-
-</div>
-
-<div class="footer">Börö Börö © 2026 - Siguiri, Guinée - Fait avec ❤️ pour nos Doyens</div>
 
 <script>
-// ⚠️ CHEF, METS TON LIEN GOOGLE SHEET ICI ⚠️
-const SHEET_URL = "COLLE_TON_LIEN_ICI";
-const NUMERO_CHEF_WHATSAPP = "224622015764";
+let dons = JSON.parse(localStorage.getItem("doyens_dons") || "[]");
+let dernierDon = null;
 
-const OBJECTIF = 5000000;
+function formater(n){ return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
 
-function formaterNombre(n){
-  return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-}
-
-async function chargerTotal(){
-  if(SHEET_URL.includes("COLLE_TON_LIEN")){
-    document.getElementById("totalAffiche").innerText = "0 GNF";
-    document.getElementById("nbDonateurs").innerText = "0";
-    return;
-  }
-  try{
-    let reponse = await fetch(SHEET_URL);
-    let data = await reponse.json();
-    document.getElementById("totalAffiche").innerText = formaterNombre(data.total) + " GNF";
-    document.getElementById("nbDonateurs").innerText = data.nombre;
-    let pourcentage = Math.min((data.total / OBJECTIF) * 100, 100);
-    document.getElementById("barre").style.width = pourcentage + "%";
-    let listeHtml = "";
-    if(data.liste && data.liste.length > 0){
-      let inverse = data.liste.slice().reverse();
-      inverse.forEach(function(d){
-        listeHtml += `<div class="donateur"><span>👤 <b>${d.nom}</b></span><span style="color:#FF6B00;font-weight:bold;">${formaterNombre(d.montant)} GNF ✅</span></div>`;
-      });
-    } else {
-      listeHtml = `<p style="text-align:center;">Aucun donateur pour le moment.<br>Sois le premier !</p>`;
-    }
-    document.getElementById("listeDonateurs").innerHTML = listeHtml;
-  }catch(e){
-    document.getElementById("totalAffiche").innerText = "Erreur de connexion";
-  }
-}
-
-async function envoyerDon(){
-  let nom = document.getElementById("nom").value.trim();
-  let numero = document.getElementById("numero").value.trim();
-  let montant = document.getElementById("montant").value.trim();
-  if(!nom || !numero || !montant){
-    alert("Chef, remplis ton nom, ton numéro et ton montant d'abord !");
-    return;
-  }
-  if(parseInt(montant) < 1000){
-    alert("Le minimum c'est 1.000 GNF, Chef.");
-    return;
-  }
-  document.getElementById("message").innerText = "Envoi en cours...";
-  document.getElementById("message").style.color = "orange";
-  try{
-    await fetch(SHEET_URL, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ nom: nom, numero: numero, montant: montant })
+function afficher(){
+  let total = 0;
+  dons.forEach(d => total += parseInt(d.montant));
+  document.getElementById("total").innerText = formater(total);
+  document.getElementById("nb").innerText = dons.length;
+  document.getElementById("bar").style.width = Math.min((total/5000000)*100,100) + "%";
+  let html = "";
+  if(dons.length===0){ html = "<p>Aucun donateur pour le moment.</p>"; }
+  else{
+    dons.slice().reverse().forEach(d=>{
+      html += `<div class="don"><b>${d.nom}</b><br>${formater(d.montant)} GNF - ${d.tel}</div>`;
     });
-    document.getElementById("message").innerText = "✅ Merci " + nom + " ! Ton don de " + formaterNombre(montant) + " GNF est enregistré ! Envoie la preuve WhatsApp maintenant.";
-    document.getElementById("message").style.color = "green";
-    let texte = "Bonjour Chef Börö Börö, moi c'est " + nom + ", numéro " + numero + ", je viens de donner " + montant + " GNF pour nos Doyens sur le 622015764. Voici ma preuve Orange Money.";
-    document.getElementById("btnWhatsapp").href = "https://wa.me/" + NUMERO_CHEF_WHATSAPP + "?text=" + encodeURIComponent(texte);
-    document.getElementById("btnWhatsapp").style.display = "block";
-    setTimeout(chargerTotal, 2000);
-  }catch(e){
-    document.getElementById("message").innerText = "Erreur, réessaie Chef.";
   }
+  document.getElementById("liste").innerHTML = html;
 }
 
-chargerTotal();
-setInterval(chargerTotal, 15000);
-</script>
+function ajouterDon(){
+  let nom = document.getElementById("nom").value.trim();
+  let tel = document.getElementById("tel").value.trim();
+  let montant = document.getElementById("montant").value.trim();
+  if(!nom || !tel || !montant){ alert("Chef, remplis Nom, Téléphone et Montant d'abord."); return; }
+  let nouveau = {nom:nom, tel:tel, montant:montant};
+  dons.push(nouveau);
+  localStorage.setItem("doyens_dons", JSON.stringify(dons));
+  dernierDon = nouveau;
+  document.getElementById("msg").style.display="block";
+  document.getElementById("msg").innerHTML = `Merci ${nom} ! Ton don de ${formater(montant)} GNF est enregistré !<br>Envoie la preuve WhatsApp maintenant.`;
+  document.getElementById("btnWa").style.display="block";
+  document.getElementById("montant").value="";
+  afficher();
+}
 
+function envoyerWa(){
+  if(!dernierDon) return;
+  let texte = `Bonjour, je suis ${dernierDon.nom}, j'ai fait un don de ${formater(dernierDon.montant)} GNF pour Nos Doyens - Siguiri. Voici ma preuve. Mon numéro : ${dernierDon.tel}`;
+  window.open("https://wa.me/224622015764?text=" + encodeURIComponent(texte), "_blank");
+}
+
+afficher();
+</script>
 </body>
 </html>
