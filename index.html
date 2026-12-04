@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pour Nos Doyens - Siguiri</title>
+<title>Pour Nos Doyens - BÖRÖ BÖRÖ</title>
 <style>
 body{font-family:Arial,sans-serif;background:#f2f2f2;margin:0;padding:15px}
 .box{background:white;border-radius:15px;padding:20px;max-width:500px;margin:auto;box-shadow:0 2px 10px #ccc}
@@ -18,12 +18,21 @@ button{width:100%;padding:14px;border:none;border-radius:8px;font-size:17px;curs
 .btn-grey{background:#eee;color:#333}
 .don{background:#f9f9f9;border-left:4px solid #f39c12;padding:10px;margin:8px 0;border-radius:8px}
 #msg{display:none;background:#d4edda;color:#155724;padding:12px;border-radius:8px;margin-top:10px;text-align:center}
+.phrase{background:#FFF3CD;padding:12px;border-radius:10px;text-align:center;font-weight:bold;color:#7a4a00;border:1px solid #f39c12}
 </style>
 </head>
 <body>
 <div class="box">
-<h2>❤️ Pour Nos Doyens<br>Siguiri, Guinée</h2>
-<p class="center">Par amour et par respect, soutenons les aînés de Siguiri.</p>
+<h2>❤️ Pour Nos Doyens<br>BÖRÖ BÖRÖ, Guinée</h2>
+
+<p class="phrase">
+🙏 Un vrai homme n'oublie jamais ceux qui l'ont élevé.<br>
+Aujourd'hui, Nos Doyens de BÖRÖ BÖRÖ ont besoin de nous.<br>
+50.000 GNF, ce n'est pas un don, c'est un honneur.<br>
+Montre que tu es un vrai fils de BÖRÖ BÖRÖ. 💪
+</p>
+
+<p class="center">Par amour et par respect, soutenons les aînés de BÖRÖ BÖRÖ.</p>
 
 <h3 class="center">Objectif : 5.000.000 GNF</h3>
 <div class="progress"><div class="bar" id="bar"></div></div>
@@ -45,7 +54,7 @@ button{width:100%;padding:14px;border:none;border-radius:8px;font-size:17px;curs
 <h3>🙌 La Liste des Volontaires</h3>
 <div id="liste"><p>Aucun donateur pour le moment.</p></div>
 
-<p class="center" style="font-size:13px;color:#888">1 GNF = 1 pas vers le bonheur de Nos Doyens.<br>Chaque don est un acte d'amour.</p>
+<p class="center" style="font-size:13px;color:#888">1 GNF = 1 pas vers le bonheur de Nos Doyens.<br>Chaque don est un acte d'amour.<br>BÖRÖ BÖRÖ - Unis pour nos Doyens.</p>
 </div>
 
 <script>
@@ -88,7 +97,7 @@ function ajouterDon(){
 
 function envoyerWa(){
   if(!dernierDon) return;
-  let texte = `Bonjour, je suis ${dernierDon.nom}, j'ai fait un don de ${formater(dernierDon.montant)} GNF pour Nos Doyens - Siguiri. Voici ma preuve. Mon numéro : ${dernierDon.tel}`;
+  let texte = `Bonjour, je suis ${dernierDon.nom}, j'ai fait un don de ${formater(dernierDon.montant)} GNF pour Nos Doyens - BÖRÖ BÖRÖ. Voici ma preuve. Mon numéro : ${dernierDon.tel}`;
   window.open("https://wa.me/224622015764?text=" + encodeURIComponent(texte), "_blank");
 }
 
